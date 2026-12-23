@@ -8,9 +8,9 @@ const CONFIG = {
 
   /* ---------- 1. FARBEN ---------- */
   farben: {
-    haupt:       "#0e4a3c",   // Kopfzeile, große Flächen
+    haupt:       "#000000",   // Kopfzeile, große Flächen
     akzent:      "#d2362b",   // Knöpfe, aktiver Menüpunkt
-    hintergrund: "#eaf0ed",   // Seitenhintergrund
+    hintergrund: "#f2f2f2",   // Seitenhintergrund
     karte:       "#ffffff",   // Kästen
     text:        "#14231e",   // Schrift
     grau:        "#5a6b64",   // Nebentexte
