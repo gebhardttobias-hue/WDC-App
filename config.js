@@ -74,9 +74,9 @@ const CONFIG = {
      Leer = Testmodus, Daten liegen nur auf diesem Gerät.
      Für alle Mitglieder hier die Werte aus Firebase eintragen. */
   firebase: {
-    apiKey: "",
-    authDomain: "",
-    projectId: "",
-    appId: ""
+    apiKey: "AIzaSyAwkKUtIfykmcO0CrmyvNi7Tc05Sle_avM",
+    authDomain: "wdc-app-2e5f8.firebaseapp.com",
+    projectId: "wdc-app-2e5f8",
+    appId: "1:1024714597968:web:ad06ff22c84112455ed355"
   }
 };
