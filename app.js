@@ -63,15 +63,21 @@ const Feuer = {
   },
   schluss() { this.stopp.forEach(x => x()); this.stopp = []; },
   oeffne(id) {
-    this.schluss(); leeren(); S.team = null; S.saison = null; speicher.set("letztesTeam", id);
+    this.schluss(); leeren(); this.geprueft = null; S.team = null; S.saison = null; speicher.set("letztesTeam", id);
     const ref = this.f.doc("teams/" + id);
     this.stopp.push(ref.onSnapshot(s => {
       const t = s.data();
       if (!t || !t.members[S.ich.uid]) { this.schluss(); S.team = null; leeren(); return zeige(); }
       const erst = !S.team; S.team = { ...t, id };
-      if (erst) LISTEN.forEach(l => this.stopp.push(ref.collection(l).onSnapshot(q => { S.d[l] = q.docs.map(x => ({ ...x.data(), id: x.id })); zeige(); }, fehler)));
+      if (erst) LISTEN.forEach(l => this.stopp.push(ref.collection(l).onSnapshot(q => { S.d[l] = q.docs.map(x => ({ ...x.data(), id: x.id })); if (l === "spieler" && !q.metadata?.fromCache) this.profilPruefen(ref); zeige(); }, fehler)));
       zeige();
     }, fehler));
+  },
+  /* Ist jemand Mitglied, aber sein Profil fehlt, wird es hier nachgeholt. */
+  profilPruefen(ref) {
+    if (this.geprueft === ref.id) return;
+    this.geprueft = ref.id;
+    if (!finde("spieler", S.ich.uid)) ref.collection("spieler").doc(S.ich.uid).set({ name: S.ich.name || S.ich.mail, weg: false }, { merge: true }).catch(fehler);
   },
   ref(l) { return this.f.collection(`teams/${S.team.id}/${l}`); },
   put(l, o) { const { id, ...r } = JSON.parse(JSON.stringify(o)); return this.ref(l).doc(id).set(r); },
