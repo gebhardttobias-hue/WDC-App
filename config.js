@@ -10,7 +10,7 @@ const CONFIG = {
   farben: {
     haupt:       "#000000",   // Kopfzeile, große Flächen
     akzent:      "#d2362b",   // Knöpfe, aktiver Menüpunkt
-    hintergrund: "#f2f2f2",   // Seitenhintergrund
+    hintergrund: "#dcdcdc",   // Seitenhintergrund
     karte:       "#ffffff",   // Kästen
     text:        "#14231e",   // Schrift
     grau:        "#5a6b64",   // Nebentexte
