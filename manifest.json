@@ -1,0 +1,3 @@
+{ "name": "Darts Team", "short_name": "Darts Team", "start_url": "./", "display": "standalone",
+  "background_color": "#eaf0ed", "theme_color": "#0e4a3c",
+  "icons": [{ "src": "icon.png", "sizes": "512x512", "type": "image/png" }] }
